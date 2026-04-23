@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRASA NEGRA — Premium American Steakhouse</title>
+
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           RESET Y VARIABLES GLOBALES
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark: #111111;
+            --dark2: #1a1a1a;
+            --dark3: #222222;
+            --red: #b30000;
+            --red-dark: #8a0000;
+            --orange: #ff6600;
+            --orange-light: #ff8533;
+            --gold: #d4a843;
+            --white: #ffffff;
+            --gray: #aaaaaa;
+            --gray-light: #cccccc;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-accent: 'Bebas Neue', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul { list-style: none; }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================
+           PRELOADER
+        ============================================ */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-flame {
+            font-size: 3rem;
+            color: var(--orange);
+            animation: flamePulse 0.8s ease-in-out infinite;
+        }
+
+        .preloader-text {
+            font-family: var(--font-accent);
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            color: var(--gray);
+            margin-top: 1rem;
+        }
+
+        @keyframes flamePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* ============================================
+           NAVBAR
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-logo-text {
+            font-family: var(--font-accent);
+            font-size: 1.6rem;
+            letter-spacing: 4px;
+            color: var(--white);
+        }
+
+        .nav-logo-text span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--red), var(--orange));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-reserve-btn {
+            padding: 0.7rem 1.8rem;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            border: none;
+            border-radius: 50px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(179, 0, 0, 0.4);
+        }
+
+        .nav-reserve-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(179, 0, 0, 0.6);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-accent);
+            font-size: 2rem;
+            letter-spacing: 6px;
+            color: var(--gray-light);
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--orange);
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/163c0eb5a-98ae-479a-9204-3f409c8b7aa6.png') center/cover no-repeat;
+            transform: scale(1.1);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.1); }
+            100% { transform: scale(1.0); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(10, 10, 10, 0.7) 0%,
+                rgba(10, 10, 10, 0.4) 40%,
+                rgba(10, 10, 10, 0.6) 70%,
+                rgba(10, 10, 10, 0.95) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid rgba(255, 102, 0, 0.4);
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.5s forwards;
+        }
+
+        .hero-badge span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.7s forwards;
+        }
+
+        .hero-title .line1 {
+            display: block;
+            color: var(--white);
+        }
+
+        .hero-title .line2 {
+            display: block;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            color: var(--gray-light);
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.9s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.1s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            border: none;
+            border-radius: 50px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(179, 0, 0, 0.4);
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(179, 0, 0, 0.6);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: rgba(255, 102, 0, 0.1);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.5s forwards;
+        }
+
+        .hero-scroll span {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(180deg, var(--orange), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.5; transform: scaleY(0.6); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           SECCIÓN: QUIÉNES SOMOS
+        ============================================ */
+        .about {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+            height: 600px;
+        }
+
+        .about-img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 75%;
+            height: 70%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .about-img-main:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-img-secondary {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: 50%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 5px solid var(--black);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-img-secondary img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .about-img-secondary:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-experience {
+            position: absolute;
+            bottom: 35%;
+            left: -10px;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(179, 0, 0, 0.4);
+            z-index: 3;
+        }
+
+        .about-experience .number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about-experience .label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        .about-content {
+            padding: 1rem 0;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--red), var(--orange));
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--orange);
+        }
+
+        .about-feature h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .about-feature p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ============================================
+           STATS BAR
+        ============================================ */
+        .stats {
+            padding: 4rem 2rem;
+            background: var(--dark2);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stats-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        /* ============================================
+           MENÚ SECTION
+        ============================================ */
+        .menu {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .menu-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .menu-header .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+
+        .menu-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--dark2);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 102, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(255, 102, 0, 0.1);
+        }
+
+        .menu-card-img {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .menu-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(0deg, var(--dark2), transparent);
+        }
+
+        .menu-card-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .menu-card-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-card-price {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .menu-card-order {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.3);
+            border-radius: 50px;
+            color: var(--orange);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card-order:hover {
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        /* ============================================
+           GALERÍA SECTION
+        ============================================ */
+        .gallery {
+            padding: 8rem 2rem;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .gallery-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .gallery-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 280px);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 10, 0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-text {
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-item-text {
+            transform: translateY(0);
+        }
+
+        .gallery-item-text h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .gallery-item-text p {
+            font-size: 0.8rem;
+            color: var(--orange);
+            margin-top: 0.25rem;
+        }
+
+        /* ============================================
+           CONTACTO SECTION
+        ============================================ */
+        .contact {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding: 1rem 0;
+        }
+
+        .contact-info .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-detail-icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--orange);
+            transition: all 0.3s ease;
+        }
+
+        .contact-detail:hover .contact-detail-icon {
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        .contact-detail h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-detail p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--dark2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            color: var(--white);
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background: var(--dark2);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-form-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--dark3);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--gray);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-group .error-msg {
+            display: none;
+            font-size: 0.75rem;
+            color: #ff4444;
+            margin-top: 0.5rem;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #ff4444;
+        }
+
+        .form-group.error .error-msg {
+            display: block;
+        }
+
+        .form-group.success input,
+        .form-group.success textarea {
+            border-color: #00c853;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--red), var(--orange));
+            border: none;
+            border-radius: 12px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(179, 0, 0, 0.3);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(179, 0, 0, 0.5);
+        }
+
+        .form-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1.25rem 2rem;
+            background: var(--dark2);
+            border: 1px solid rgba(255, 102, 0, 0.3);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            color: var(--orange);
+            font-size: 1.2rem;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            padding: 5rem 2rem 2rem;
+            background: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.9rem;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.8rem;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--orange);
+        }
+
+        /* ============================================
+           WHATSAPP FLOATING BUTTON
+        ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 998;
+        }
+
+        .whatsapp-btn {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--white);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25D366;
+            animation: whatsappPulse 2s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes whatsappPulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 75px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            color: var(--black);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 6px solid var(--white);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+        ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger delay for children */
+        .stagger-1 { transition-delay: 0.1s !important; }
+        .stagger-2 { transition-delay: 0.2s !important; }
+        .stagger-3 { transition-delay: 0.3s !important; }
+        .stagger-4 { transition-delay: 0.4s !important; }
+        .stagger-5 { transition-delay: 0.5s !important; }
+        .stagger-6 { transition-delay: 0.6s !important; }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 1024px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-images {
+                height: 400px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item:nth-child(2)::after {
+                display: none;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                height: 350px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-form-wrapper {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         PRELOADER
+    ============================================ -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-flame"><i class="fas fa-fire"></i></div>
+            <div class="preloader-text">BRASA NEGRA</div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         NAVBAR
+    ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="nav-logo-text">BRASA <span>NEGRA</span></div>
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">Nosotros</a>
+                <a href="#menu">Menú</a>
+                <a href="#gallery">Galería</a>
+                <a href="#contact">Contacto</a>
+                <a href="#contact" class="nav-reserve-btn">Reservar Mesa</a>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#hero" class="mobile-link">Inicio</a>
+        <a href="#about" class="mobile-link">Nosotros</a>
+        <a href="#menu" class="mobile-link">Menú</a>
+        <a href="#gallery" class="mobile-link">Galería</a>
+        <a href="#contact" class="mobile-link">Contacto</a>
+        <a href="#contact" class="btn-primary mobile-link" style="margin-top: 1rem;">Reservar Mesa</a>
+    </div>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star" style="color: var(--orange); font-size: 0.6rem;"></i>
+                <span>Premium American Steakhouse</span>
+                <i class="fas fa-star" style="color: var(--orange); font-size: 0.6rem;"></i>
+            </div>
+            <h1 class="hero-title">
+                <span class="line1">Donde el Fuego</span>
+                <span class="line2">Crea Arte</span>
+            </h1>
+            <p class="hero-subtitle">
+                Cortes premium de carne madurados a la perfección, cocinados al calor de brasas artesanales. 
+                Una experiencia gastronómica que despierta todos los sentidos.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-utensils"></i>
+                    Reservar Ahora
+                </a>
+                <a href="#menu" class="btn-secondary">
+                    <i class="fas fa-book-open"></i>
+                    Ver Menú
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         QUIÉNES SOMOS
+    ============================================ -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-images reveal-left">
+                <div class="about-img-main">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/13ea87ea3-4cc7-465b-82df-1d6ae4a21182.png" alt="Interior del restaurante Brasa Negra">
+                </div>
+                <div class="about-img-secondary">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/1576515d9-bf65-4506-a773-148ecd3e1543.png" alt="T-bone steak en la parrilla">
+                </div>
+                <div class="about-experience">
+                    <div class="number">15+</div>
+                    <div class="label">Años de Experiencia</div>
+                </div>
+            </div>
+
+            <div class="about-content reveal-right">
+                <div class="section-tag">Nuestra Historia</div>
+                <h2 class="section-title">
+                    La Pasión por la <span>Carne Perfecta</span>
+                </h2>
+                <p class="about-text">
+                    Brasa Negra nació en 2009 de la visión de un grupo de apasionados por la gastronomía americana. 
+                    Inspirados por las tradiciones de los grandes steakhouses de Nueva York y Texas, creamos un espacio 
+                    donde cada corte de carne cuenta una historia.
+                </p>
+                <p class="about-text">
+                    Trabajamos exclusivamente con ganadería seleccionada, maduramos nuestros cortes en cámaras 
+                    especializadas durante un mínimo de 28 días, y los cocinamos al calor de leña de encino y carbón 
+                    natural para lograr ese sabor ahumado inconfundible.
+                </p>
+
+                <div class="about-features">
+                    <div class="about-feature reveal stagger-1">
+                        <div class="about-feature-icon"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <h4>Carne Premium</h4>
+                            <p>Cortes selectos madurados 28+ días</p>
+                        </div>
+                    </div>
+                    <div class="about-feature reveal stagger-2">
+                        <div class="about-feature-icon"><i class="fas fa-fire-flame-curved"></i></div>
+                        <div>
+                            <h4>Brasas Artesanales</h4>
+                            <p>Cocción con leña de encino natural</p>
+                        </div>
+                    </div>
+                    <div class="about-feature reveal stagger-3">
+                        <div class="about-feature-icon"><i class="fas fa-wine-glass"></i></div>
+                        <div>
+                            <h4>Vinos Selectos</h4>
+                            <p>Cava con +200 etiquetas internacionales</p>
+                        </div>
+                    </div>
+                    <div class="about-feature reveal stagger-4">
+                        <div class="about-feature-icon"><i class="fas fa-award"></i></div>
+                        <div>
+                            <h4>Chef Awarded</h4>
+                            <p>Reconocimiento internacional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         STATS BAR
+    ============================================ -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item reveal stagger-1">
+                <div class="stat-number" data-count="15">0</div>
+                <div class="stat-label">Años de Tradición</div>
+            </div>
+            <div class="stat-item reveal stagger-2">
+                <div class="stat-number" data-count="50000">0</div>
+                <div class="stat-label">Clientes Satisfechos</div>
+            </div>
+            <div class="stat-item reveal stagger-3">
+                <div class="stat-number" data-count="45">0</div>
+                <div class="stat-label">Cortes en Carta</div>
+            </div>
+            <div class="stat-item reveal stagger-4">
+                <div class="stat-number" data-count="12">0</div>
+                <div class="stat-label">Premios Ganados</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MENÚ SECTION
+    ============================================ -->
+    <section class="menu" id="menu">
+        <div class="menu-header reveal">
+            <div class="section-tag" style="justify-content: center;">Nuestro Menú</div>
+            <h2 class="section-title">
+                Cortes que <span>Desafían los Sentidos</span>
+            </h2>
+            <p class="section-subtitle">
+                Cada pieza es seleccionada cuidadosamente, madurada en nuestras cámaras y cocinada 
+                por nuestros maestros parrilleros para garantizar una experiencia incomparable.
+            </p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Card 1: Ribeye -->
+            <div class="menu-card reveal stagger-1">
+                <div class="menu-card-img">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/163c0eb5a-98ae-479a-9204-3f409c8b7aa6.png" alt="Ribeye a la parrilla">
+                    <span class="menu-card-badge">⭐ Popular</span>
+                    <div class="menu-card-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Ribeye Prime</h3>
+                    <p class="menu-card-desc">
+                        Corte premium de 400g madurado 35 días. Jugoso, con mármol perfecto 
+                        y cocinado al punto exacto sobre brasas de encino.
+                    </p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$2,450</span>
+                        <button class="menu-card-order">Ordenar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Tomahawk -->
+            <div class="menu-card reveal stagger-2">
+                <div class="menu-card-img">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/142a776ce-e9af-495a-bd3e-f4ed3bd9626c.png" alt="Tomahawk Steak">
+                    <span class="menu-card-badge">🔥 Signature</span>
+                    <div class="menu-card-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Tomahawk 800g</h3>
+                    <p class="menu-card-desc">
+                        Nuestro corte estrella. 800 gramos de puro sabor con hueso largo, 
+                        madurado 45 días. Presentación espectacular para compartir.
+                    </p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$3,890</span>
+                        <button class="menu-card-order">Ordenar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Brisket -->
+            <div class="menu-card reveal stagger-3">
+                <div class="menu-card-img">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/125639783-93f5-4617-9473-cfd101cadeff.png" alt="Texas Brisket">
+                    <span class="menu-card-badge"> Chef's Choice</span>
+                    <div class="menu-card-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Texas Brisket</h3>
+                    <p class="menu-card-desc">
+                        Ahumado lentamente durante 14 horas con madera de mezquite. 
+                        Textura que se deshace en la boca con el clásico bark ahumado.
+                    </p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$1,890</span>
+                        <button class="menu-card-order">Ordenar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: T-Bone -->
+            <div class="menu-card reveal stagger-4">
+                <div class="menu-card-img">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/1576515d9-bf65-4506-a773-148ecd3e1543.png" alt="T-Bone Steak">
+                    <div class="menu-card-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">T-Bone Angus</h3>
+                    <p class="menu-card-desc">
+                        Dos cortes en uno: el tierno filete y el jugoso New York. 
+                        600g de Angus certificado cocinado a la perfección.
+                    </p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$2,750</span>
+                        <button class="menu-card-order">Ordenar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Platter -->
+            <div class="menu-card reveal stagger-5">
+                <div class="menu-card-img">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/1de67625d-01c8-4876-a236-6824e6f7c523.png" alt="Platter de Carnes">
+                    <span class="menu-card-badge">👥 Para 2</span>
+                    <div class="menu-card-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Brasa Platter</h3>
+                    <p class="menu-card-desc">
+                        Selección de 4 cortes premium para compartir: Ribeye, Filet, 
+                        New York y Chorizo artesanal. Acompañado de guarniciones.
+                    </p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$4,200</span>
+                        <button class="menu-card-order">Ordenar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Filet Mignon -->
+            <div class="menu-card reveal stagger-6">
+                <div class="menu-card-img">
+                    <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/142a776ce-e9af-495a-bd3e-f4ed3bd9626c.png" alt="Filet Mignon">
+                    <div class="menu-card-overlay"></div>
+                </div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Filet Mignon</h3>
+                    <p class="menu-card-desc">
+                        El corte más tierno y suave. 300g de pura delicadeza, 
+                        envuelto en tocino ahumado con reducción de vino tinto.
+                    </p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$2,100</span>
+                        <button class="menu-card-order">Ordenar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALERÍA SECTION
+    ============================================ -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-header reveal">
+            <div class="section-tag" style="justify-content: center;">Galería</div>
+            <h2 class="section-title">
+                Momentos que <span>Despiertan el Apetito</span>
+            </h2>
+            <p class="section-subtitle" style="color: var(--gray); font-size: 1rem; margin-top: 1rem;">
+                Un vistazo a nuestra cocina, nuestros platos y la experiencia Brasa Negra.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item reveal-scale stagger-1">
+                <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/13ea87ea3-4cc7-465b-82df-1d6ae4a21182.png" alt="Interior del restaurante">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-text">
+                        <h4>Nuestro Espacio</h4>
+                        <p>Ambiente premium y acogedor</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal-scale stagger-2">
+                <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/163c0eb5a-98ae-479a-9204-3f409c8b7aa6.png" alt="Carne a la parrilla">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-text">
+                        <h4>La Parrilla</h4>
+                        <p>Fuego y pasión en cada pieza</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal-scale stagger-3">
+                <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/142a776ce-e9af-495a-bd3e-f4ed3bd9626c.png" alt="Tomahawk steak">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-text">
+                        <h4>Tomahawk Signature</h4>
+                        <p>Nuestro corte estrella</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal-scale stagger-4">
+                <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/125639783-93f5-4617-9473-cfd101cadeff.png" alt="Brisket ahumado">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-text">
+                        <h4>Texas Brisket</h4>
+                        <p>14 horas de ahumado lento</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal-scale stagger-5">
+                <img src="https://image.qwenlm.ai/public_source/8a69b24d-a997-446f-8fa8-1b5243978dc1/1de67625d-01c8-4876-a236-6824e6f7c523.png" alt="Platter de carnes">
+                <div class="gallery-item-overlay">
+                    <div class="gallery-item-text">
+                        <h4>Platter Premium</h4>
+                        <p>Selección de cortes para compartir</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACTO SECTION
+    ============================================ -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info reveal-left">
+                <div class="section-tag">Contacto</div>
+                <h2 class="section-title">
+                    Reserva tu <span>Experiencia</span>
+                </h2>
+                <p class="section-subtitle">
+                    ¿Listo para vivir la experiencia Brasa Negra? Contáctanos para reservar tu mesa 
+                    o cualquier consulta. Estaremos encantados de atenderte.
+                </p>
+
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Av. Reforma 250, Col. Juárez<br>Ciudad de México, CP 06600</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Lun - Jue: 1:00 PM - 11:00 PM<br>Vie - Dom: 12:00 PM - 12:00 AM</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+52 (55) 1234-5678<br>Reservaciones disponibles</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>reservas@brasanegra.mx<br>info@brasanegra.mx</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-social">
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper reveal-right">
+                <h3 class="contact-form-title">Envíanos un Mensaje</h3>
+                <p class="contact-form-subtitle">Completa el formulario y te responderemos en menos de 24 horas.</p>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-group" id="nameGroup">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+                        <span class="error-msg" id="nameError">Por favor ingresa tu nombre</span>
+                    </div>
+
+                    <div class="form-group" id="emailGroup">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        <span class="error-msg" id="emailError">Ingresa un email válido</span>
+                    </div>
+
+                    <div class="form-group" id="messageGroup">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" placeholder="¿En qué podemos ayudarte? Cuéntanos sobre tu reserva o consulta..." required></textarea>
+                        <span class="error-msg" id="messageError">Por favor escribe tu mensaje</span>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-paper-plane"></i>&nbsp;&nbsp;Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#hero" class="nav-logo">
+                        <div class="nav-logo-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="nav-logo-text">BRASA <span>NEGRA</span></div>
+                    </a>
+                    <p>
+                        Premium American Steakhouse desde 2009. Donde la tradición se encuentra 
+                        con la excelencia gastronómica en cada corte.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#hero">Inicio</a></li>
+                        <li><a href="#about">Nosotros</a></li>
+                        <li><a href="#menu">Menú</a></li>
+                        <li><a href="#gallery">Galería</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Horarios</h4>
+                    <ul>
+                        <li><a href="#">Lun - Jue: 1PM - 11PM</a></li>
+                        <li><a href="#">Vie - Sáb: 12PM - 12AM</a></li>
+                        <li><a href="#">Domingo: 12PM - 10PM</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Aviso de Privacidad</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Brasa Negra. Todos los derechos reservados.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacidad</a>
+                    <a href="#">Términos</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         WHATSAPP FLOATING BUTTON
+    ============================================ -->
+    <div class="whatsapp-float">
+        <div class="whatsapp-tooltip">¡Chatea con nosotros!</div>
+        <a href="https://wa.me/5215512345678?text=Hola%2C%20quiero%20hacer%20una%20reservación" target="_blank" class="whatsapp-btn" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- ============================================
+         TOAST NOTIFICATION
+    ============================================ -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">Mensaje enviado correctamente</span>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // PRELOADER
+        // ============================================
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(function() {
+                preloader.classList.add('hidden');
+            }, 1500);
+        });
+
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', function() {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+
+        // ============================================
+        // HAMBURGER MENU (MOBILE)
+        // ============================================
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        mobileLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ============================================
+        // SMOOTH SCROLL FOR ALL ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // SCROLL REVEAL ANIMATIONS (Intersection Observer)
+        // ============================================
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(function(el) {
+            revealObserver.observe(el);
+        });
+
+        // ============================================
+        // COUNTER ANIMATION (Stats Section)
+        // ============================================
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let countersStarted = false;
+
+        function animateCounters() {
+            statNumbers.forEach(function(stat) {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                function updateCounter() {
+                    current += step;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        stat.textContent = target.toLocaleString() + '+';
+                    }
+                }
+
+                updateCounter();
+            });
+        }
+
+        const statsSection = document.querySelector('.stats');
+        const statsObserver = new IntersectionObserver(function(entries) {
+            if (entries[0].isIntersecting && !countersStarted) {
+                countersStarted = true;
+                animateCounters();
+            }
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(statsSection);
+
+        // ============================================
+        // CONTACT FORM VALIDATION
+        // ============================================
+        const contactForm = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(groupId) {
+            document.getElementById(groupId).classList.add('error');
+            document.getElementById(groupId).classList.remove('success');
+        }
+
+        function showSuccess(groupId) {
+            document.getElementById(groupId).classList.remove('error');
+            document.getElementById(groupId).classList.add('success');
+        }
+
+        function clearValidation(groupId) {
+            document.getElementById(groupId).classList.remove('error');
+            document.getElementById(groupId).classList.remove('success');
+        }
+
+        // Real-time validation on input
+        nameInput.addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                showSuccess('nameGroup');
+            } else {
+                clearValidation('nameGroup');
+            }
+        });
+
+        emailInput.addEventListener('input', function() {
+            if (validateEmail(this.value.trim())) {
+                showSuccess('emailGroup');
+            } else {
+                clearValidation('emailGroup');
+            }
+        });
+
+        messageInput.addEventListener('input', function() {
+            if (this.value.trim().length > 0) {
+                showSuccess('messageGroup');
+            } else {
+                clearValidation('messageGroup');
+            }
+        });
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+
+            // Validate name
+            if (nameInput.value.trim().length === 0) {
+                showError('nameGroup');
+                isValid = false;
+            } else {
+                showSuccess('nameGroup');
+            }
+
+            // Validate email
+            if (!validateEmail(emailInput.value.trim())) {
+                showError('emailGroup');
+                isValid = false;
+            } else {
+                showSuccess('emailGroup');
+            }
+
+            // Validate message
+            if (messageInput.value.trim().length === 0) {
+                showError('messageGroup');
+                isValid = false;
+            } else {
+                showSuccess('messageGroup');
+            }
+
+            if (isValid) {
+                // Show success toast
+                showToast('¡Mensaje enviado! Te contactaremos pronto.');
+                contactForm.reset();
+                clearValidation('nameGroup');
+                clearValidation('emailGroup');
+                clearValidation('messageGroup');
+            }
+        });
+
+        // ============================================
+        // TOAST NOTIFICATION
+        // ============================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ============================================
+        // MENU CARD ORDER BUTTON INTERACTION
+        // ============================================
+        const orderButtons = document.querySelectorAll('.menu-card-order');
+        orderButtons.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const cardTitle = this.closest('.menu-card').querySelector('.menu-card-title').textContent;
+                showToast('¡' + cardTitle + ' agregado a tu pedido!');
+
+                // Button animation
+                this.textContent = '✓ Agregado';
+                this.style.background = 'linear-gradient(135deg, #b30000, #ff6600)';
+                this.style.color = '#fff';
+                this.style.borderColor = 'transparent';
+
+                const self = this;
+                setTimeout(function() {
+                    self.textContent = 'Ordenar';
+                    self.style.background = '';
+                    self.style.color = '';
+                    self.style.borderColor = '';
+                }, 2000);
+            });
+        });
+
+        // ============================================
+        // PARALLAX EFFECT ON HERO (subtle)
+        // ============================================
+        window.addEventListener('scroll', function() {
+            const scrolled = window.scrollY;
+            const heroBg = document.querySelector('.hero-bg');
+            if (heroBg && scrolled < window.innerHeight) {
+                heroBg.style.transform = 'scale(1.1) translateY(' + (scrolled * 0.3) + 'px)';
+            }
+        });
+    </script>
+
+</body>
+</html>
+
